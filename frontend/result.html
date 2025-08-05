@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Summary - QuickMeet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">QuickMeet</h1>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/summarize" class="nav-link">New Summary</a>
+                <button id="logout-btn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1 id="meeting-title">Meeting Summary</h1>
+            <div class="header-actions">
+                <a href="/summarize" class="btn btn-outline">New Summary</a>
+                <a href="/dashboard" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="result-content">
+            <div id="loading" class="loading">
+                <div class="loading-spinner"></div>
+                <p>Loading summary...</p>
+            </div>
+
+            <div id="result-data" class="result-sections" style="display: none;">
+                <section class="result-section">
+                    <h2 class="section-title">
+                        <span class="section-icon">📋</span>
+                        Summary
+                    </h2>
+                    <div class="summary-content">
+                        <p id="summary-text"></p>
+                    </div>
+                </section>
+
+                <section class="result-section">
+                    <h2 class="section-title">
+                        <span class="section-icon">✅</span>
+                        Action Items
+                    </h2>
+                    <div class="action-items">
+                        <ul id="action-items-list"></ul>
+                    </div>
+                </section>
+
+                <section class="result-section">
+                    <h2 class="section-title">
+                        <span class="section-icon">📝</span>
+                        Original Notes
+                    </h2>
+                    <div class="original-notes">
+                        <details>
+                            <summary>Show original meeting notes</summary>
+                            <div id="original-text" class="original-text-content"></div>
+                        </details>
+                    </div>
+                </section>
+
+                <div class="result-meta">
+                    <p class="created-date">Created: <span id="created-date"></span></p>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="result.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QuickMeet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">QuickMeet</h1>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/summarize" class="nav-link">New Summary</a>
+                <button id="logout-btn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Your Meeting Summaries</h1>
+            <a href="/summarize" class="btn btn-primary">
+                <span class="btn-icon">+</span>
+                New Summary
+            </a>
+        </header>
+
+        <main class="dashboard-content">
+            <div id="loading" class="loading">
+                <div class="loading-spinner"></div>
+                <p>Loading your meetings...</p>
+            </div>
+
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h2>No meetings yet</h2>
+                <p>Start by creating your first meeting summary</p>
+                <a href="/summarize" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <div id="meetings-grid" class="meetings-grid" style="display: none;">
+                <!-- Meeting cards will be populated here -->
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Summary - QuickMeet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">QuickMeet</h1>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/summarize" class="nav-link active">New Summary</a>
+                <button id="logout-btn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Create Meeting Summary</h1>
+            <p>Paste your meeting notes below and let AI extract key insights and action items</p>
+        </header>
+
+        <main class="summarize-content">
+            <form id="summarize-form" class="summarize-form">
+                <div class="form-group">
+                    <label for="meeting-title">Meeting Title (Optional)</label>
+                    <input type="text" id="meeting-title" placeholder="e.g., Weekly Team Sync - Jan 15">
+                </div>
+
+                <div class="form-group">
+                    <label for="meeting-text">Meeting Notes</label>
+                    <textarea 
+                        id="meeting-text" 
+                        placeholder="Paste your meeting notes here... Include discussion points, decisions made, and any mentioned action items."
+                        required
+                        maxlength="10000"
+                    ></textarea>
+                    <div class="character-count">
+                        <span id="char-count">0</span> / 10,000 characters
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large" id="submit-btn">
+                        <span class="btn-text">Generate Summary</span>
+                        <div class="btn-loading" style="display: none;">
+                            <div class="loading-spinner small"></div>
+                            Processing...
+                        </div>
+                    </button>
+                </div>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+            </form>
+
+            <div class="tips-section">
+                <h3>💡 Tips for Better Summaries</h3>
+                <ul class="tips-list">
+                    <li>Include participant names when mentioning action items</li>
+                    <li>Note any specific deadlines or dates mentioned</li>
+                    <li>Include key decisions and their reasoning</li>
+                    <li>Mention any follow-up meetings scheduled</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="summarize.js"></script>
+</body>
+</html>
